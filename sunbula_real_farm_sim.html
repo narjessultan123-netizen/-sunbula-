@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#344d32">
+<title>سنبلة الذكية | المزرعة التفاعلية</title>
+<style>
+:root{--green:#425d38;--leaf:#789b50;--cream:#f4efdf;--gold:#d4b46b;--ink:#263426}
+*{box-sizing:border-box}body{margin:0;background:#eef0e5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:linear-gradient(115deg,#2e482e,#617d46);color:white;padding:13px 16px;box-shadow:0 4px 15px #172b1728}
+.head{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{font-size:29px;background:#ffffff20;padding:7px 10px;border-radius:13px}h1{font-size:21px;margin:0}.sub{font-size:11px;color:#e4ebd9;margin-top:3px}.live{font-size:12px;background:#ffffff20;border:1px solid #ffffff45;border-radius:30px;padding:8px 11px;white-space:nowrap}
+main{max-width:1150px;margin:14px auto;padding:0 12px 25px}.intro{text-align:center;margin:12px 0}.intro h2{font-size:22px;color:var(--green);margin:0 0 4px}.intro p{font-size:13px;color:#68745f;margin:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.tools{display:flex;gap:8px;flex-wrap:wrap}.tool{border:0;border-radius:12px;background:#fff;padding:10px 13px;color:var(--green);font:inherit;font-size:13px;font-weight:700;box-shadow:0 2px 7px #243b1b10;cursor:pointer}.tool.active{background:var(--green);color:white}.hint{font-size:12px;color:#66745d}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:13px;align-items:start}
+.scene-wrap{position:relative;background:#dce9d1;border:5px solid white;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #243b1b15}
+#farmSvg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.crop{cursor:pointer;outline:none}.crop .hit{fill:transparent;stroke:transparent;stroke-width:4}.crop:focus .hit,.crop.selected .hit{stroke:#ffe17c;stroke-dasharray:7 5;fill:#fff5b522}.crop:hover .hit{stroke:#ffffffaa}
+#farmer{transition:transform .16s linear;pointer-events:none}.drone{pointer-events:none}
+.scene-label{position:absolute;top:10px;right:10px;background:#ffffffdf;border-radius:10px;padding:7px 10px;font-size:11px;color:#435b36;box-shadow:0 2px 8px #0001}
+.drone-tag{position:absolute;top:10px;left:10px;background:#263d2bdd;color:white;border-radius:10px;padding:7px 10px;font-size:11px}
+.side{display:grid;gap:12px}.card{background:white;border:1px solid #e1e5d8;border-radius:17px;padding:14px;box-shadow:0 5px 16px #243b1b0a}.card h3{margin:0 0 10px;color:var(--green);font-size:16px}
+.empty{text-align:center;padding:17px 4px;color:#7b8672;font-size:13px;line-height:1.7}.empty b{font-size:37px;display:block}
+.plant-head{display:flex;align-items:center;gap:10px;background:#f2f5eb;border-radius:13px;padding:10px;margin-bottom:9px}.plant-emoji{font-size:37px}.plant-head strong{display:block;color:var(--green);font-size:16px}.plant-head small{color:#7c8773;font-size:11px}
+.data{display:grid;gap:7px}.row{display:flex;justify-content:space-between;gap:5px;background:#f7f8f3;padding:9px;border-radius:10px;font-size:12px}.row b{color:#49643a}
+.action{width:100%;border:0;border-radius:11px;padding:11px;margin-top:9px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}.action.secondary{background:#e9efdf;color:var(--green)}
+.feedback{font-size:12px;line-height:1.6;color:#4b653d;min-height:35px;margin-top:8px}
+.drone-card{background:#202b25;color:white;border-radius:17px;padding:12px;overflow:hidden}.drone-card h3{margin:0 0 8px;font-size:14px;color:#f1f4e8}.feed{position:relative;border:2px solid #879b70;border-radius:11px;overflow:hidden;background:#b9d1a2}.feed svg{width:100%;display:block}.rec{position:absolute;top:7px;right:7px;background:#b43e32;color:white;border-radius:20px;padding:4px 7px;font-size:10px}.feed-caption{font-size:11px;color:#dce5d3;margin-top:7px;display:flex;justify-content:space-between}
+.mission{font-size:12px;line-height:1.7;color:#74613a;background:#fff7e4;border:1px solid #ecdfbb;border-radius:14px;padding:11px}
+.pad{display:grid;grid-template-columns:repeat(3,40px);gap:5px;justify-content:center;margin-top:8px}.pad button{height:37px;border:0;border-radius:9px;background:#eaf0e2;color:#3f5b35;font-size:17px;font-weight:bold;touch-action:none}.pad button:active{background:#cbdab9}.pad .blank{visibility:hidden}
+.toast{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#263d2ddd;color:white;padding:8px 13px;border-radius:20px;font-size:11px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}
+footer{text-align:center;color:#839078;font-size:11px;margin-top:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .drone-card{grid-column:1/-1}.scene-wrap{border-width:3px}.intro h2{font-size:19px}}
+@media(max-width:450px){.side{grid-template-columns:1fr}.side .drone-card{grid-column:auto}.hint{width:100%}.toolbar{margin-top:9px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><div class="logo">🌾</div><div><h1>سنبلة الذكية</h1><div class="sub">نظام مراقبة المزرعة والري الذكي</div></div></div><div class="live">● نظام المحاكاة يعمل</div></div></header>
+<main>
+<div class="intro"><h2>مرحباً بكِ في مزرعة سنبلة</h2><p>تجوّلي في المزرعة، شاهدي بث الدرون، واضغطي على أي نبتة لمعرفة حالتها.</p></div>
+<div class="toolbar">
+ <div class="tools"><button class="tool active" id="walkBtn">🚶 وضع المزارع</button><button class="tool" id="droneBtn">🛸 عرض الدرون</button><button class="tool" id="resetBtn">↺ إعادة الجولة</button></div>
+ <div class="hint" id="modeHint">اختاري نبتة بالضغط عليها، أو حرّكي المزارع بالأسهم.</div>
+</div>
+<div class="layout">
+ <section>
+  <div class="scene-wrap">
+   <div class="scene-label" id="sceneLabel">🌿 منظر المزرعة</div><div class="drone-tag">📡 كاميرا سنبلة</div>
+   <svg id="farmSvg" viewBox="0 0 900 560" role="img" aria-label="مزرعة تفاعلية">
+    <defs>
+     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b8d8e4"/><stop offset="1" stop-color="#e8edcf"/></linearGradient>
+     <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#9fbe78"/><stop offset="1" stop-color="#638b4b"/></linearGradient>
+     <pattern id="soil" width="28" height="18" patternUnits="userSpaceOnUse"><rect width="28" height="18" fill="#9a7048"/><path d="M0 4 Q10 0 20 5 T35 5 M-5 14 Q8 9 18 14 T34 14" fill="none" stroke="#b78c5d" stroke-width="2"/></pattern>
+     <filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".2"/></filter>
+    </defs>
+    <rect width="900" height="560" fill="url(#sky)"/>
+    <circle cx="95" cy="75" r="35" fill="#f7d978"/><g fill="#fff" opacity=".8"><ellipse cx="260" cy="75" rx="48" ry="15"/><ellipse cx="292" cy="68" rx="30" ry="19"/><ellipse cx="320" cy="78" rx="34" ry="13"/></g>
+    <path d="M0 205 Q180 125 360 205 T720 190 T1000 200 V560 H0Z" fill="#9dbb7e"/>
+    <path d="M0 260 Q200 190 400 265 T900 240 V560 H0Z" fill="url(#grass)"/>
+    <g opacity=".8"><path d="M0 300 L900 260" stroke="#557c42" stroke-width="5"/><path d="M0 325 L900 285" stroke="#aec987" stroke-width="3"/></g>
+    <!-- Farmhouse and water tank -->
+    <g filter="url(#shadow)"><rect x="45" y="174" width="115" height="82" rx="5" fill="#e8d6ad"/><path d="M32 181 L102 125 L173 181Z" fill="#8d5940"/><rect x="87" y="211" width="30" height="45" fill="#806247"/><rect x="56" y="193" width="22" height="22" fill="#b9d9dc"/><rect x="127" y="193" width="22" height="22" fill="#b9d9dc"/></g>
+    <g><rect x="770" y="145" width="65" height="100" rx="12" fill="#557b91"/><ellipse cx="802" cy="145" rx="32" ry="10" fill="#82a9b9"/><path d="M802 245v30" stroke="#496c7b" stroke-width="8"/><text x="802" y="205" fill="white" font-size="15" text-anchor="middle">ماء</text></g>
+    <!-- Crop beds -->
+    <g>
+     <path d="M175 295 L790 270 L840 370 L210 405Z" fill="url(#soil)" stroke="#785438" stroke-width="4"/>
+     <path d="M205 420 L835 385 L875 485 L235 530Z" fill="url(#soil)" stroke="#785438" stroke-width="4"/>
+     <path d="M180 287 L792 263" stroke="#d8c49b" stroke-width="9"/>
+     <path d="M212 411 L840 376" stroke="#d8c49b" stroke-width="9"/>
+    </g>
+    <!-- irrigation pipes -->
+    <g stroke="#547e9d" stroke-width="7" fill="none" opacity=".9"><path d="M185 330 L820 300"/><path d="M220 455 L850 425"/></g>
+    <g fill="#bce3f1"><circle cx="310" cy="324" r="5"/><circle cx="490" cy="316" r="5"/><circle cx="680" cy="307" r="5"/><circle cx="350" cy="448" r="5"/><circle cx="560" cy="438" r="5"/><circle cx="750" cy="427" r="5"/></g>
+    <!-- decorative trees -->
+    <g><rect x="190" y="174" width="12" height="62" fill="#765039"/><circle cx="196" cy="165" r="34" fill="#527c48"/><circle cx="174" cy="179" r="22" fill="#668e50"/><circle cx="216" cy="184" r="23" fill="#729653"/></g>
+    <g><rect x="690" y="177" width="12" height="62" fill="#765039"/><circle cx="696" cy="164" r="35" fill="#527c48"/><circle cx="674" cy="180" r="23" fill="#668e50"/><circle cx="716" cy="181" r="22" fill="#729653"/></g>
+    <!-- Interactive plants -->
+    <g class="crop" data-plant="tomato" tabindex="0" role="button" aria-label="طماطم">
+      <rect class="hit" x="245" y="285" width="110" height="112" rx="15"/>
+      <path d="M300 365 Q290 330 270 320 M300 365 Q310 330 330 315 M300 365V305" stroke="#315d37" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <g fill="#4f8a45"><ellipse cx="275" cy="324" rx="24" ry="11" transform="rotate(25 275 324)"/><ellipse cx="326" cy="320" rx="24" ry="11" transform="rotate(-25 326 320)"/><ellipse cx="300" cy="308" rx="20" ry="10"/></g>
+      <circle cx="285" cy="345" r="13" fill="#d94c3e"/><circle cx="316" cy="348" r="13" fill="#df5944"/><text x="300" y="388" text-anchor="middle" font-size="16">🍅</text>
+    </g>
+    <g class="crop" data-plant="mint" tabindex="0" role="button" aria-label="نعناع">
+      <rect class="hit" x="405" y="280" width="110" height="115" rx="15"/>
+      <path d="M460 370V304 M460 340L435 320 M460 350L487 324" stroke="#356a3e" stroke-width="6" fill="none"/>
+      <g fill="#5e9b56"><ellipse cx="437" cy="318" rx="22" ry="12" transform="rotate(28 437 318)"/><ellipse cx="484" cy="320" rx="22" ry="12" transform="rotate(-28 484 320)"/><ellipse cx="460" cy="306" rx="21" ry="12"/><ellipse cx="445" cy="347" rx="20" ry="11"/><ellipse cx="478" cy="349" rx="20" ry="11"/></g>
+      <text x="460" y="390" text-anchor="middle" font-size="16">🌿</text>
+    </g>
+    <g class="crop" data-plant="sun" tabindex="0" role="button" aria-label="دوار الشمس">
+      <rect class="hit" x="570" y="275" width="115" height="125" rx="15"/>
+      <path d="M625 374V315" stroke="#397346" stroke-width="8" stroke-linecap="round"/><path d="M625 350Q600 328 590 343Q608 360 625 350 M625 358Q647 330 660 345Q644 365 625 358" fill="#55924d"/>
+      <g transform="translate(625 306)" fill="#e9b83f"><ellipse cy="-24" rx="9" ry="17"/><ellipse cy="24" rx="9" ry="17"/><ellipse cx="-24" rx="17" ry="9"/><ellipse cx="24" rx="17" ry="9"/><ellipse cx="-17" cy="-17" rx="9" ry="16" transform="rotate(-45 -17 -17)"/><ellipse cx="17" cy="-17" rx="9" ry="16" transform="rotate(45 17 -17)"/><ellipse cx="-17" cy="17" rx="9" ry="16" transform="rotate(45 -17 17)"/><ellipse cx="17" cy="17" rx="9" ry="16" transform="rotate(-45 17 17)"/></g><circle cx="625" cy="306" r="15" fill="#704a2c"/><text x="625" y="395" text-anchor="middle" font-size="16">🌻</text>
+    </g>
+    <g class="crop" data-plant="basil" tabindex="0" role="button" aria-label="ريحان">
+      <rect class="hit" x="335" y="405" width="115" height="125" rx="15"/>
+      <path d="M390 500V440 M390 470L365 450 M390 480L415 452" stroke="#32653b" stroke-width="7" fill="none"/>
+      <g fill="#4d8d4d"><ellipse cx="365" cy="449" rx="23" ry="13" transform="rotate(25 365 449)"/><ellipse cx="415" cy="451" rx="23" ry="13" transform="rotate(-25 415 451)"/><ellipse cx="390" cy="438" rx="20" ry="13"/><ellipse cx="374" cy="480" rx="21" ry="12"/><ellipse cx="406" cy="480" rx="21" ry="12"/></g><text x="390" y="521" text-anchor="middle" font-size="15">🪴</text>
+    </g>
+    <!-- farmer -->
+    <g id="farmer" transform="translate(510 465)">
+      <ellipse cx="0" cy="26" rx="20" ry="6" fill="#30462a" opacity=".25"/>
+      <circle cx="0" cy="-13" r="11" fill="#bd855e"/><path d="M-12 -17 Q0 -37 13 -17Z" fill="#d4a84e"/><path d="M-13 0 Q0 -8 13 0 L16 23 L-16 23Z" fill="#456c8d"/><path d="M-9 22L-11 39 M9 22L12 39" stroke="#394735" stroke-width="7" stroke-linecap="round"/>
+      <text x="0" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#243b27">المزارع</text>
+    </g>
+    <!-- drone in main scene -->
+    <g class="drone" id="drone" transform="translate(500 100)" filter="url(#shadow)">
+      <path d="M-25 0H25 M0 -10V10" stroke="#303c3b" stroke-width="5" stroke-linecap="round"/><rect x="-13" y="-8" width="26" height="16" rx="6" fill="#354b4b"/><circle cx="0" cy="4" r="4" fill="#e45b4d"/><path d="M-30 -4Q-45 -18 -55 -5 M30 -4Q45 -18 55 -5" stroke="#263b39" stroke-width="4" fill="none"/><path d="M0 12L-9 35L9 35Z" fill="#ffffff" opacity=".17"/>
+    </g>
+   </svg>
+   <div class="toast" id="toast">تم اختيار النبتة</div>
+  </div>
+ </section>
+ <aside class="side">
+  <section class="card"><h3>🌿 بيانات النبتة</h3>
+   <div class="empty" id="empty"><b>👆</b>اضغطي على نبتة داخل المزرعة<br>لتظهر بياناتها هنا</div>
+   <div id="plantPanel" style="display:none">
+    <div class="plant-head"><div class="plant-emoji" id="pEmoji">🍅</div><div><strong id="pName">الطماطم</strong><small id="pLatin">Solanum lycopersicum</small></div></div>
+    <div class="data">
+     <div class="row"><span>رطوبة التربة</span><b id="pMoist">19%</b></div>
+     <div class="row"><span>حالة النبتة</span><b id="pHealth">تحتاج ماء</b></div>
+     <div class="row"><span>احتياج الري</span><b id="pNeed">مرتفع</b></div>
+     <div class="row"><span>قراءة الحساس</span><b id="pSensor">تم الفحص</b></div>
+    </div>
+    <button class="action" id="inspect">📡 فحص النبتة بالدرون</button>
+    <button class="action secondary" id="water">💧 تنفيذ الري التجريبي</button>
+    <div class="feedback" id="feedback"></div>
+   </div>
+  </section>
+  <section class="drone-card"><h3>🛸 شاشة البث المباشر للدرون</h3>
+   <div class="feed"><svg id="miniSvg" viewBox="200 250 570 270" aria-label="صورة الدرون للمزرعة">
+    <rect width="900" height="560" fill="#a9c88b"/><path d="M175 295L790 270L840 370L210 405Z" fill="#986d45"/><path d="M205 420L835 385L875 485L235 530Z" fill="#986d45"/>
+    <g stroke="#56804a" stroke-width="10" fill="none"><path d="M300 365V310M460 370V310M625 374V310M390 500V440"/></g>
+    <g fill="#dfb83f"><circle cx="625" cy="306" r="22"/></g><g fill="#d94c3e"><circle cx="285" cy="345" r="12"/><circle cx="316" cy="348" r="12"/></g>
+    <g fill="#5c9a55"><circle cx="460" cy="330" r="25"/><circle cx="390" cy="465" r="30"/></g>
+    <path d="M0 0H900V560H0Z" fill="none" stroke="#e4f0d5" stroke-width="10" opacity=".5"/>
+   </svg><span class="rec">● LIVE</span></div>
+   <div class="feed-caption"><span>كاميرا الدرون متصلة</span><span id="feedTarget">تغطية المزرعة</span></div>
+  </section>
+  <section class="card"><h3>🕹️ تحريك المزارع</h3><div class="hint" style="text-align:center">استخدمي الأسهم ليتجول المزارع</div>
+   <div class="pad"><button class="blank">·</button><button data-move="up">↑</button><button class="blank">·</button><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div>
+  </section>
+  <div class="mission">🎯 <b>مهمتك:</b> اختاري نبتة، اطلعي على قراءتها من كاميرا الدرون، ثم قرري هل تحتاج إلى الري. هذه محاكاة تعليمية لفكرة مشروع سنبلة.</div>
+ </aside>
+</div>
+<footer>نموذج تفاعلي تجريبي — البث والقراءات والري محاكاة وليست متصلة بدرون أو حساسات فعلية.</footer>
+</main>
+<script>
+const db={
+ tomato:{name:'الطماطم',latin:'Solanum lycopersicum',emoji:'🍅',moist:19,health:'تحتاج ماء',need:'مرتفع'},
+ mint:{name:'النعناع',latin:'Mentha spicata',emoji:'🌿',moist:34,health:'جيدة',need:'متوسط'},
+ sun:{name:'دوار الشمس',latin:'Helianthus annuus',emoji:'🌻',moist:57,health:'جيدة جداً',need:'قليل'},
+ basil:{name:'الريحان',latin:'Ocimum basilicum',emoji:'🪴',moist:26,health:'يحتاج متابعة',need:'مرتفع'}
+};
+let selected=null, farmer={x:510,y:465}, dronePos={x:500,y:100}, droneMode=false;
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1600)}
+function selectPlant(id){
+ if(!db[id])return;selected=id;let p=db[id];
+ document.querySelectorAll('.crop').forEach(el=>el.classList.toggle('selected',el.dataset.plant===id));
+ $('empty').style.display='none';$('plantPanel').style.display='block';
+ $('pEmoji').textContent=p.emoji;$('pName').textContent=p.name;$('pLatin').textContent=p.latin;
+ $('pMoist').textContent=p.moist+'%';$('pHealth').textContent=p.health;$('pNeed').textContent=p.need;$('pSensor').textContent='تم الفحص';
+ $('feedback').textContent='تم تحديد '+p.name+' من صورة المزرعة.';$('feedTarget').textContent='الهدف: '+p.name;
+ toast('تم تحديد '+p.name+' من بث الدرون');
+}
+document.querySelectorAll('.crop').forEach(el=>{
+ el.addEventListener('click',e=>{e.stopPropagation();selectPlant(el.dataset.plant)});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPlant(el.dataset.plant)}});
+});
+function move(dir){
+ const step=13;
+ if(dir==='up')farmer.y-=step;if(dir==='down')farmer.y+=step;if(dir==='left')farmer.x-=step;if(dir==='right')farmer.x+=step;
+ farmer.x=Math.max(220,Math.min(820,farmer.x));farmer.y=Math.max(260,Math.min(500,farmer.y));
+ $('farmer').setAttribute('transform',`translate(${farmer.x} ${farmer.y})`);
+ dronePos.x=farmer.x;dronePos.y=Math.max(90,farmer.y-125);
+ $('drone').setAttribute('transform',`translate(${dronePos.x} ${dronePos.y})`);
+}
+document.querySelectorAll('[data-move]').forEach(b=>{
+ const d=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();move(d);b.setPointerCapture?.(e.pointerId)});
+ b.addEventListener('click',e=>{e.preventDefault();move(d)});
+});
+document.addEventListener('keydown',e=>{
+ const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+ if(map[e.key]){e.preventDefault();move(map[e.key])}
+});
+$('walkBtn').addEventListener('click',()=>{droneMode=false;$('walkBtn').classList.add('active');$('droneBtn').classList.remove('active');$('sceneLabel').textContent='🚶 منظور المزارع';$('modeHint').textContent='حرّكي المزارع بالأسهم أو اختاري نبتة مباشرة.';toast('وضع المزارع')});
+$('droneBtn').addEventListener('click',()=>{droneMode=true;$('droneBtn').classList.add('active');$('walkBtn').classList.remove('active');$('sceneLabel').textContent='🛸 منظور كاميرا الدرون';$('modeHint').textContent='بث الدرون يعرض المزرعة؛ اضغطي على أي نبتة لتحديدها.';toast('تم تفعيل عرض الدرون')});
+$('resetBtn').addEventListener('click',()=>{farmer={x:510,y:465};$('farmer').setAttribute('transform','translate(510 465)');$('drone').setAttribute('transform','translate(510 340)');selected=null;document.querySelectorAll('.crop').forEach(x=>x.classList.remove('selected'));$('plantPanel').style.display='none';$('empty').style.display='block';$('feedTarget').textContent='تغطية المزرعة';toast('بدأت جولة جديدة')});
+$('inspect').addEventListener('click',()=>{if(!selected)return;let p=db[selected];$('pSensor').textContent='قراءة مباشرة';$('feedback').textContent=p.moist<30?'⚠️ الدرون رصد تربة جافة. يوصى بتشغيل الري.':p.moist<65?'✅ الرطوبة مناسبة؛ لا حاجة للري الآن.':'💧 التربة رطبة؛ أوقفي الري.';toast('اكتمل فحص '+p.name)});
+$('water').addEventListener('click',()=>{if(!selected)return;let p=db[selected];if(p.moist>=65){$('feedback').textContent='⛔ الرطوبة مرتفعة، سنبلة تمنع الري الزائد.';return;}p.moist=Math.min(78,p.moist+24);p.health='تحسنت الحالة';p.need=p.moist<45?'متوسط':'قليل';$('pMoist').textContent=p.moist+'%';$('pHealth').textContent=p.health;$('pNeed').textContent=p.need;$('feedback').textContent='💧 تم الري في المحاكاة. ارتفعت الرطوبة إلى '+p.moist+'%.';toast('تم تنفيذ الري التجريبي')});
+// gentle drone hover to make the live camera feel active
+let t=0;setInterval(()=>{t+=.035;if(!droneMode){const x=dronePos.x+Math.sin(t)*1.3;$('drone').setAttribute('transform',`translate(${x} ${dronePos.y+Math.cos(t)*1.2})`) }},80);
+</script>
+</body></html>
